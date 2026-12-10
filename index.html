@@ -1,8 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b1220">
 <meta name="description" content="منصة ذو الفقار للاختبارات الإلكترونية والملفات التعليمية">
 <title>ذو الفقار | الاختبارات الإلكترونية</title>
@@ -17,65 +16,57 @@ input:focus{border-color:var(--accent)}.stats{font-size:13px;color:var(--muted)}
 .subject{margin:27px 0 34px}.subject-head{display:flex;align-items:center;gap:11px;margin-bottom:14px}.subject-head h2{font-size:20px;margin:0}.subject-icon{font-size:23px}.count{font-size:12px;color:var(--muted);background:var(--panel2);padding:6px 10px;border-radius:20px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:14px}
 .test{display:block;text-decoration:none;color:inherit;background:linear-gradient(145deg,#15243a,#101a2b);border:1px solid var(--line);border-radius:17px;padding:19px;transition:transform .18s,border-color .18s}
-.test:hover{transform:translateY(-3px);border-color:var(--accent)}.test[hidden]{display:none}.test .icon{font-size:26px}.test h3{font-size:16px;margin:12px 0 8px}.test p{font-size:13px;color:var(--muted);line-height:1.8;margin:0}.open{display:inline-block;color:var(--accent);font-size:13px;margin-top:15px}
-#empty{text-align:center;color:var(--muted);padding:35px 12px;background:var(--panel);border:1px dashed var(--line);border-radius:15px}
+.test:hover{transform:translateY(-3px);border-color:var(--accent)}.test h3{font-size:16px;margin:12px 0 8px}.test p{font-size:13px;color:var(--muted);line-height:1.8;margin:0}.open{display:inline-block;color:var(--accent);font-size:13px;margin-top:15px}
+#empty,.notice{text-align:center;color:var(--muted);padding:35px 12px;background:var(--panel);border:1px dashed var(--line);border-radius:15px}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:32px 15px 25px}
 @media(max-width:520px){header{padding-top:34px}.toolbar{align-items:stretch}.stats{width:100%}}
 </style>
 </head>
 <body>
-<header>
-<span class="tag">منصة تعليمية تفاعلية</span>
-<h1>منصة ذو الفقار للاختبارات الإلكترونية</h1>
-<p class="intro">مستودع منظم للاختبارات والملفات التعليمية. اختر المادة ثم افتح الاختبار المناسب من هاتفك أو حاسوبك.</p>
-</header>
+<header><span class="tag">منصة تعليمية تفاعلية</span><h1>منصة ذو الفقار للاختبارات الإلكترونية</h1>
+<p class="intro">مستودع منظم للاختبارات والملفات التعليمية. اختر المادة ثم افتح الاختبار المناسب من هاتفك أو حاسوبك.</p></header>
 <main>
-<div class="toolbar">
-<input id="search" type="search" placeholder="ابحث عن مادة أو اختبار..." aria-label="البحث عن مادة أو اختبار">
-<span class="stats" id="stats">جارٍ تجهيز الفهرس...</span>
-</div>
-<div id="catalog">
-<section class="subject" data-subject="الكيمياء">
-<div class="subject-head"><span class="subject-icon">🧪</span><h2>الكيمياء</h2><span class="count">اختبار واحد</span></div>
-<div class="cards">
-<a class="test" href="./materials/chemistry/unit-01.html" data-search="الكيمياء اختبار تجريبي الوحدة الأولى">
-<div class="icon">📝</div><h3>اختبار تجريبي - الوحدة الأولى</h3>
-<p>نموذج توضيحي قابل للتعديل والإضافة.</p><span class="open">ابدأ الاختبار ←</span>
-</a>
-</div>
-</section>
-</div>
+<div class="toolbar"><input id="search" type="search" placeholder="ابحث عن مادة أو اختبار..." aria-label="البحث عن مادة أو اختبار"><span class="stats" id="stats">جارٍ تحميل الاختبارات...</span></div>
+<div id="catalog"><p class="notice">يتم تجهيز فهرس الاختبارات...</p></div>
 <p id="empty" hidden>لا توجد نتائج مطابقة. جرّب كلمة بحث أخرى.</p>
 </main>
 <footer>ذو الفقار — مستودع الاختبارات والملفات التعليمية</footer>
 <script>
 (function(){
-const search=document.getElementById('search');
-const sections=Array.from(document.querySelectorAll('.subject'));
-const cards=Array.from(document.querySelectorAll('.test'));
-const empty=document.getElementById('empty');
-const stats=document.getElementById('stats');
-function filter(){
- const q=search.value.trim().toLocaleLowerCase('ar');
- let visible=0;
- sections.forEach(section=>{
-  let sectionCount=0;
-  section.querySelectorAll('.test').forEach(card=>{
-   const text=(card.dataset.search+' '+card.textContent+' '+section.dataset.subject).toLocaleLowerCase('ar');
-   const show=text.includes(q);
-   card.hidden=!show;
-   if(show){visible++;sectionCount++;}
+const catalog=document.getElementById('catalog'),search=document.getElementById('search'),empty=document.getElementById('empty'),stats=document.getElementById('stats');
+let sections=[];
+function element(tag,className,text){const node=document.createElement(tag);if(className)node.className=className;if(text!==undefined)node.textContent=text;return node;}
+function render(data){
+ catalog.textContent='';sections=[];
+ (data.subjects||[]).forEach(subject=>{
+  const tests=subject.tests||[];if(!tests.length)return;
+  const section=element('section','subject');section.dataset.name=subject.name||'';
+  const head=element('div','subject-head');head.append(element('span','subject-icon',subject.icon||'📚'),element('h2','',subject.name||'مادة'));
+  const count=element('span','count',tests.length+' اختبار');head.append(count);
+  const cards=element('div','cards');section.append(head,cards);
+  tests.forEach(test=>{
+   const link=element('a','test');link.href='./'+String(test.file||'').replace(/^\.\//,'');
+   const icon=element('div','subject-icon',test.icon||'📝');const title=element('h3','',test.title||'اختبار جديد');const desc=element('p','',test.description||'اختبار إلكتروني');
+   link.append(icon,title,desc,element('span','open','ابدأ الاختبار ←'));
+   link.dataset.search=[subject.name,test.title,test.description].join(' ').toLocaleLowerCase('ar');cards.append(link);
   });
-  section.hidden=sectionCount===0;
-  const badge=section.querySelector('.count');
-  if(badge) badge.textContent=sectionCount+' اختبار';
+  catalog.append(section);sections.push(section);
  });
- empty.hidden=visible!==0;
- stats.textContent=visible+' اختبار متاح';
+ filter();
+}
+function filter(){
+ const q=search.value.trim().toLocaleLowerCase('ar');let total=0;
+ sections.forEach(section=>{
+  let count=0;section.querySelectorAll('.test').forEach(card=>{const show=card.dataset.search.includes(q);card.hidden=!show;if(show){count++;total++;}});
+  section.hidden=count===0;section.querySelector('.count').textContent=count+' اختبار';
+ });
+ empty.hidden=total!==0;stats.textContent=total+' اختبار متاح';
 }
 search.addEventListener('input',filter);
-filter();
+fetch('./tests.json').then(response=>{if(!response.ok)throw new Error('تعذر تحميل ملف الفهرس');return response.json();}).then(render).catch(()=>{
+ catalog.innerHTML='';catalog.append(element('p','notice','تعذر تحميل قائمة الاختبارات. تأكد من وجود ملف tests.json بجانب index.html ثم أعد تحميل الصفحة.'));
+ stats.textContent='تعذر تحميل الفهرس';
+});
 })();
 </script>
-</body>
-</html>
+</body></html>
