@@ -19,4 +19,4 @@
 ## تفعيل الموقع
 من المستودع افتح Settings ثم Pages. في Build and deployment اختر Deploy from a branch، ثم الفرع `main` والمجلد `/(root)` واضغط Save. انتظر اكتمال النشر.
 
-رابط المشروع: https://github.com/finished0009-lang/Zulfiqar-Examss
+رابط المشروع: https://github.com/finished0009-lang/Zulfiqar-Exams
