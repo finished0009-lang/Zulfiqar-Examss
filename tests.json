@@ -10,6 +10,16 @@
           "file": "materials/chemistry/unit-01.html"
         }
       ]
+    },
+    {
+      "name": "الفيزياء",
+      "icon": "⚛️",
+      "tests": []
+    },
+    {
+      "name": "الأحياء",
+      "icon": "🌿",
+      "tests": []
     }
   ]
 }
