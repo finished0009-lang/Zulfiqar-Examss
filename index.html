@@ -1,32 +1,81 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101827">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1220">
+<meta name="description" content="منصة ذو الفقار للاختبارات الإلكترونية والملفات التعليمية">
 <title>ذو الفقار | الاختبارات الإلكترونية</title>
 <style>
-:root{--bg:#0b1220;--panel:#121d30;--text:#eef4ff;--muted:#aebbd0;--accent:#67e8c1;--line:#30435f}
-*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:radial-gradient(ellipse at top,#172944,#0b1220 65%);color:var(--text);min-height:100vh}
-header{text-align:center;padding:38px 16px 24px}header .tag{display:inline-block;border:1px solid #35506a;color:var(--accent);padding:7px 14px;border-radius:30px;font-size:13px}
-h1{font-size:clamp(26px,5vw,42px);margin:16px 0 9px}header p{color:var(--muted);line-height:1.9;max-width:680px;margin:auto}
-main{width:min(1000px,92%);margin:auto}.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}
-input{flex:1;min-width:210px;padding:14px;border-radius:13px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:inherit}
-.stats{color:var(--muted);font-size:13px;align-self:center}.subject{margin:25px 0}.subject-head{display:flex;gap:10px;align-items:center;margin-bottom:12px}
-.subject-head h2{font-size:20px;margin:0}.count{font-size:12px;color:var(--muted);background:#18263d;padding:5px 10px;border-radius:20px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:13px}.test{display:block;text-decoration:none;color:inherit;background:linear-gradient(145deg,#121d30,#101a2b);border:1px solid var(--line);border-radius:17px;padding:18px}
-.test:hover{border-color:var(--accent)}.test .icon{font-size:25px}.test h3{font-size:16px;margin:12px 0 7px}.test p{font-size:13px;color:var(--muted);line-height:1.7;margin:0}
-.open{display:inline-block;color:var(--accent);font-size:13px;margin-top:15px}footer{text-align:center;color:var(--muted);font-size:12px;padding:28px}
-</style></head>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--panel2:#17263c;--text:#eef4ff;--muted:#aebbd0;--accent:#67e8c1;--line:#30435f}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#203957 0,#0b1220 58%);color:var(--text);font-family:Tahoma,Arial,sans-serif}
+header{text-align:center;padding:48px 16px 28px}.tag{display:inline-block;border:1px solid #35506a;color:var(--accent);padding:8px 15px;border-radius:30px;font-size:13px}
+h1{font-size:clamp(26px,5vw,43px);margin:17px 0 10px}.intro{color:var(--muted);line-height:2;max-width:690px;margin:auto;font-size:14px}
+main{width:min(1050px,92%);margin:0 auto}.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:20px 0 28px}
+input[type=search]{flex:1;min-width:210px;padding:14px 16px;border-radius:13px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:inherit;outline:none}
+input:focus{border-color:var(--accent)}.stats{font-size:13px;color:var(--muted)}
+.subject{margin:27px 0 34px}.subject-head{display:flex;align-items:center;gap:11px;margin-bottom:14px}.subject-head h2{font-size:20px;margin:0}.subject-icon{font-size:23px}.count{font-size:12px;color:var(--muted);background:var(--panel2);padding:6px 10px;border-radius:20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:14px}
+.test{display:block;text-decoration:none;color:inherit;background:linear-gradient(145deg,#15243a,#101a2b);border:1px solid var(--line);border-radius:17px;padding:19px;transition:transform .18s,border-color .18s}
+.test:hover{transform:translateY(-3px);border-color:var(--accent)}.test[hidden]{display:none}.test .icon{font-size:26px}.test h3{font-size:16px;margin:12px 0 8px}.test p{font-size:13px;color:var(--muted);line-height:1.8;margin:0}.open{display:inline-block;color:var(--accent);font-size:13px;margin-top:15px}
+#empty{text-align:center;color:var(--muted);padding:35px 12px;background:var(--panel);border:1px dashed var(--line);border-radius:15px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:32px 15px 25px}
+@media(max-width:520px){header{padding-top:34px}.toolbar{align-items:stretch}.stats{width:100%}}
+</style>
+</head>
 <body>
-<header><span class="tag">منصة تعليمية تفاعلية</span><h1>منصة ذو الفقار للاختبارات الإلكترونية</h1><p>مستودع منظم للاختبارات والملفات التعليمية. اختر المادة ثم افتح الاختبار المناسب من هاتفك أو حاسوبك.</p></header>
-<main><div class="toolbar"><input id="search" type="search" placeholder="ابحث عن مادة أو اختبار..." aria-label="البحث"><span class="stats" id="stats">اختبار واحد متاح</span></div>
-<section class="subject" id="chemistry"><div class="subject-head"><h2>الكيمياء</h2><span class="count">1 اختبار</span></div><div class="cards" id="cards">
-<a class="test" href="./materials/chemistry/unit-01.html"><div class="icon">🧪</div><h3>اختبار تجريبي - الوحدة الأولى</h3><p>نموذج توضيحي قابل للتعديل والإضافة.</p><span class="open">ابدأ الاختبار ←</span></a>
-</div></section><p id="empty" hidden style="text-align:center;color:var(--muted);padding:25px">لا توجد نتائج مطابقة.</p></main>
-<footer>ذو الفقار — جميع الحقوق محفوظة لصاحب المنصة</footer>
+<header>
+<span class="tag">منصة تعليمية تفاعلية</span>
+<h1>منصة ذو الفقار للاختبارات الإلكترونية</h1>
+<p class="intro">مستودع منظم للاختبارات والملفات التعليمية. اختر المادة ثم افتح الاختبار المناسب من هاتفك أو حاسوبك.</p>
+</header>
+<main>
+<div class="toolbar">
+<input id="search" type="search" placeholder="ابحث عن مادة أو اختبار..." aria-label="البحث عن مادة أو اختبار">
+<span class="stats" id="stats">جارٍ تجهيز الفهرس...</span>
+</div>
+<div id="catalog">
+<section class="subject" data-subject="الكيمياء">
+<div class="subject-head"><span class="subject-icon">🧪</span><h2>الكيمياء</h2><span class="count">اختبار واحد</span></div>
+<div class="cards">
+<a class="test" href="./materials/chemistry/unit-01.html" data-search="الكيمياء اختبار تجريبي الوحدة الأولى">
+<div class="icon">📝</div><h3>اختبار تجريبي - الوحدة الأولى</h3>
+<p>نموذج توضيحي قابل للتعديل والإضافة.</p><span class="open">ابدأ الاختبار ←</span>
+</a>
+</div>
+</section>
+</div>
+<p id="empty" hidden>لا توجد نتائج مطابقة. جرّب كلمة بحث أخرى.</p>
+</main>
+<footer>ذو الفقار — مستودع الاختبارات والملفات التعليمية</footer>
 <script>
 (function(){
-const input=document.getElementById('search'),card=document.querySelector('.test'),section=document.getElementById('chemistry'),empty=document.getElementById('empty'),stats=document.getElementById('stats');
-input.addEventListener('input',function(){const q=input.value.trim().toLocaleLowerCase('ar');const match=('الكيمياء اختبار تجريبي الوحدة الأولى نموذج توضيحي').toLocaleLowerCase('ar').includes(q);card.hidden=!match;section.hidden=!match;empty.hidden=match;stats.textContent=match?'1 اختبار متاح':'0 اختبار متاح';});
+const search=document.getElementById('search');
+const sections=Array.from(document.querySelectorAll('.subject'));
+const cards=Array.from(document.querySelectorAll('.test'));
+const empty=document.getElementById('empty');
+const stats=document.getElementById('stats');
+function filter(){
+ const q=search.value.trim().toLocaleLowerCase('ar');
+ let visible=0;
+ sections.forEach(section=>{
+  let sectionCount=0;
+  section.querySelectorAll('.test').forEach(card=>{
+   const text=(card.dataset.search+' '+card.textContent+' '+section.dataset.subject).toLocaleLowerCase('ar');
+   const show=text.includes(q);
+   card.hidden=!show;
+   if(show){visible++;sectionCount++;}
+  });
+  section.hidden=sectionCount===0;
+  const badge=section.querySelector('.count');
+  if(badge) badge.textContent=sectionCount+' اختبار';
+ });
+ empty.hidden=visible!==0;
+ stats.textContent=visible+' اختبار متاح';
+}
+search.addEventListener('input',filter);
+filter();
 })();
-</script></body></html>
+</script>
+</body>
+</html>
