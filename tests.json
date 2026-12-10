@@ -1,0 +1,15 @@
+{
+  "subjects": [
+    {
+      "name": "الكيمياء",
+      "icon": "🧪",
+      "tests": [
+        {
+          "title": "اختبار تجريبي - الوحدة الأولى",
+          "description": "نموذج توضيحي قابل للتعديل والإضافة.",
+          "file": "materials/chemistry/unit-01.html"
+        }
+      ]
+    }
+  ]
+}
